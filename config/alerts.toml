@@ -1,0 +1,33 @@
+# Alert assistant settings (scripts/run_alerts.py). Sections are only for readability.
+# The alerts are information for your own decisions, not trade signals: none of these setups
+# showed an edge in the backtests (docs/PLAN.md). Nothing here places orders.
+
+[watch]
+symbols = ["XAUUSD", "EURUSD", "GBPUSD", "EURGBP"]
+timeframes = ["M15"]
+history_days = 45          # candles loaded for each scan, so weekly / monthly levels are known
+
+[alerts]
+# setup = a model fired (sweep -> shift -> entry zone, with limit / stop / target)
+# sweep = a key level was swept and closed back
+# shift = market structure shift with displacement shortly after a sweep
+kinds = ["setup", "sweep", "shift"]
+models = ["2022_model", "unicorn", "breaker", "silver_bullet", "h4_sbr_rbs", "judas_po3", "ifvg", "ote",
+          "turtle_soup", "asia_sweep", "london_close"]
+#   all models: 2022_model silver_bullet turtle_soup unicorn breaker ote ifvg judas_po3 asia_sweep london_close
+#               sbr_rbs sbr_rbs_swing sbr_rbs_ob sbr_rbs_engulf sbr_rbs_ob_engulf
+#               h4_sbr_rbs h4_sbr_rbs_ob h4_sbr_rbs_engulf h4_sbr_rbs_ob_engulf
+variant = "2R"             # target for setups: "2R", "liq" (nearest liquidity), "2R h4" / "liq h4" (H4 bias only)
+sweep_levels = ["pdh", "pdl", "pwh", "pwl", "asia_high", "asia_low", "london_high", "london_low", "eqh", "eql"]
+#   also available: pmh pml pqh pql (previous month / quarter high and low)
+min_sweep_depth_atr = 0.1  # ignore sweeps that poke past the level by less than this many ATRs
+shift_after_sweep_bars = 24
+
+[filters]
+killzones = []             # e.g. ["london", "ny_am"]; empty = any time of day
+min_checks = 2             # only alert when at least this many context checks agree (out of 5)
+
+[delivery]
+chart = true               # attach a chart snapshot to each alert
+chart_bars = 120
+poll_seconds = 15          # how often to look for a newly closed candle

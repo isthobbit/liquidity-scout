@@ -1,0 +1,8 @@
+pandas>=2.2
+numpy>=1.26
+MetaTrader5>=5.0.45      # price data from your MT5 broker (Windows only)
+pyarrow>=15              # parquet storage for candles
+plotly>=5.20             # charting zones during development
+python-telegram-bot>=21  # alert delivery
+python-dotenv>=1.0
+pytest>=8
